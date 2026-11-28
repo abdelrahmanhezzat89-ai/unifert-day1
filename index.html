@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يونيفرت · مدير لأول مرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly field notebook for agricultural sales managers, plain Egyptian Arabic
+   IDEA: a pocket field notebook — one page per activity, a running plan at the back
+   PICTURE: the activity itself (cards, choices, sliders) is the picture
+   COLOUR and TYPE: deep field green, navy ink, one coral accent on warm paper; Cairo
+   LAYOUT: single column for phones, sticky plan bar at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#F5F2EC,#14201d);--card:light-dark(#fff,#1d2b27);--ink:light-dark(#172E55,#e9efe9);--mut:light-dark(#5d6b7e,#a8b8b1);--g:light-dark(#215C50,#7fd0b0);--gl:light-dark(#e3f1ea,#22423a);--o:#FF8559;--ol:light-dark(#fff0ea,#3a2a22);--line:light-dark(#e2e0d8,#2c3d38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header.top{background:var(--g);color:#fff;padding:18px 16px 22px}
+header.top .wrap{padding:0 16px}
+header.top h1{font-size:24px;line-height:1.25;margin:4px 0 2px;font-weight:800}
+header.top p{margin:0;opacity:.9;font-size:15px}
+a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:14px}
+.tile{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none;min-height:64px}
+.tile b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-size:15px}
+.tile span{font-size:14px;font-weight:600;line-height:1.35}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;color:var(--g);margin-bottom:8px;min-height:44px}
+h2{font-size:26px;line-height:1.25;margin:0 0 6px;font-weight:800}
+.tag{display:inline-block;background:var(--ol);color:#B4461F;font-weight:700;font-size:13px;border-radius:99px;padding:2px 12px;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.box h3{margin:0 0 8px;font-size:17px;font-weight:800}
+ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:4px 0}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:70px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--o);outline-offset:1px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer}
+.btn{background:var(--g);color:#fff}.btn2{background:var(--gl);color:var(--g)}.btn3{background:var(--o);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.q:first-of-type{border:0;margin:0;padding:0}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:15px}
+.opt.ok{background:var(--gl);border-color:var(--g);color:var(--g)}.opt.no{background:var(--ol);border-color:var(--o);color:#B4461F}
+.why{margin-top:8px;font-size:15px;background:var(--gl);border-radius:10px;padding:8px 12px;display:none}.why.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:99px;font-weight:600;min-height:40px;padding:4px 14px}.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 120px 34px;gap:8px;align-items:center;margin:6px 0}.sl input{width:100%;accent-color:var(--g)}.sl output{font-weight:800;text-align:center}
+.big{font-size:28px;font-weight:800;color:var(--g);line-height:1.2}
+.ctr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ctr div{background:var(--bg);border-radius:12px;padding:8px;text-align:center}.ctr b{display:block;font-size:30px}.ctr button{min-width:44px;padding:4px 8px}
+.card2{background:var(--bg);border-radius:12px;padding:12px;margin:8px 0}
+.hid{display:none}
+.ck label{display:flex;gap:10px;align-items:center;font-weight:600;margin:6px 0;min-height:40px}.ck input{width:22px;height:22px;accent-color:var(--g)}
+.say{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;margin-top:10px}
+.toast{position:fixed;inset-inline:16px;bottom:96px;margin:auto;max-width:420px;background:var(--g);color:#fff;border-radius:12px;padding:10px 14px;text-align:center;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}
+nav.bar{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+nav.bar .wrap{display:flex;gap:8px;align-items:center;padding:0}
+nav.bar a{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:10px;font-weight:800;min-height:44px}
+.pl li{margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+.res{background:var(--gl);border:2px solid var(--g);border-radius:16px;padding:14px 16px;margin:12px 0}.res h3{margin:0 0 6px;color:var(--g);font-size:17px}.res p{margin:6px 0}.live{font-size:13px;color:var(--g);font-weight:700;margin:4px 0 0}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div style="font-weight:700;opacity:.85">يونيفرت مصر · NOK</div><h1 id="htitle">مدير لأول مرة</h1><p id="hsub">صفحتك في التدريب. اللي تكتبه هنا بيفضل على موبايلك إنت بس.</p></div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast"></div>
+<nav class="bar"><div class="wrap"><a href="#home" class="btn2">كل الأنشطة</a><a href="#plan" class="btn" id="planbtn">«خطتي»</a></div></nav>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mem={plan:[],box:{}};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem('unifert-plan')||'null');if(v)mem=v}catch(e){}};
+const keep=()=>{try{localStorage.setItem('unifert-plan',JSON.stringify(mem))}catch(e){}};
+load();
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+const addPlan=(a,t)=>{t=t.trim();if(!t)return toast('اكتب الأول');mem.plan.push({a,t});keep();updBar();toast('اتضافت لـ«خطتي» ✓')};
+const updBar=()=>{$('#planbtn').textContent=`«خطتي» (${mem.plan.length})`};
+updBar();
+const SB='https://jyyrbpesdbvzrmijbgsu.supabase.co/rest/v1/answers',SBK='sb_publishable_Y6qHyU8PnFHiAeKQyYZKeg_h4kLr1pI';
+let SES='dec3';try{SES=(new URLSearchParams(location.search).get('s')||'dec3').slice(0,40)}catch(e){}
+let DEV='';try{DEV=localStorage.getItem('unifert-dev')||''}catch(e){}
+if(!DEV){DEV='d'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('unifert-dev',DEV)}catch(e){}}
+const SHARE=new Set([1,4,5,7,8,12,13,14,15,20,22,25]);
+async function send(act,payload,quiet){if(!SHARE.has(act))return;try{const r=await fetch(SB,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({session:SES,device:DEV,act,payload})});if(!r.ok)throw 0;if(!quiet)toast('اتبعتت للشاشة ✓ من غير اسمك')}catch(e){toast('مقدرتش أبعت — اتأكد من النت')}}
+mem.res=mem.res||{};
+const NOTE='ده انعكاس لإجاباتك النهاردة، مش اختبار شخصية ولا تقييم.';
+function showRes(n,el,html){mem.res[n]=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();keep();el.innerHTML=`<div class="res"><h3>نتيجتك · ليك إنت بس</h3>${html}<p class="mut">${NOTE}</p></div>`;el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+const STYLES=['نتعاون','أحسم','نقسمها','أأجّل','أتنازل'];
+const DO4=['بطّلها','سلّمها','احجز لها','خلّيها معاك'];
+const LV=['1 · أقوله','2 · أشرح ليه','3 · آخد رأيه','4 · نقرر سوا','5 · يقرر هو'];
+const WORDS='حازم، بيسمع، منظّم، سريع، بيساعد، دقيق، مباشر، هادي، طموح، صبور، مرن، متحمس، متحفّظ، عادل، مقنع، عملي'.split('، ');
+
+const A={
+1:{t:'أحسن وأوحش مدير',s:'قوم، واتكلم مع زميلين: حاجتين كان بيعملهم أحسن مدير، وحاجتين أوحش مدير.',b:[
+ {k:'steps',v:['قوم وافتكر أحسن وأوحش مدير اشتغلت معاهم — من غير أسماء.','روح لزميل من ترابيزة تانية: حاجتين كان بيعملهم أحسن مدير.','غيّر الزميل: حاجتين كان بيعملهم أوحش مدير.','ارجع مكانك وقول حاجة واحدة بصوت عالي.']},
+ {k:'form',share:1,f:[['best','أحسن مدير كان بيعمل إيه؟','كان بيسمع قبل ما يرد…'],['worst','أوحش مدير كان بيعمل إيه؟','كان بياخد العميل الكبير لنفسه…']],tpl:'أحسن مدير كان بيعمل: {best} — وده اللي عايز فريقي يقوله عني.',btn:'ضيفها لـ«خطتي»'}]},
+2:{t:'تقريرك… لوحدك',s:'التقرير ليك إنت بس. اقرأه لوحدك، ومحدش هيشوف أرقامك.',b:[
+ {k:'steps',v:['افتح تقريرك (اتبعتلك قبل التدريب).','بص في صفحة 5: أقوى حاجة وأضعف حاجة.','افتكر: الأرقام في كل جزء بتتقسم على 10 — الصفر معناه «اخترته أقل»، مش «مش عارف».','اكتب جملتك تحت. لو حابب، قولها لزميل — من غير أرقام.']},
+ {k:'form',f:[['a','أنا بدير فريقي بـ…','التدقيق في التفاصيل'],['b','ده بيساعدهم في…','نصايح فنية صح للمزارع'],['c','بس بيكلّفهم…','يستنوا رأيي في كل خطوة']],tpl:'أنا بدير فريقي بـ{a}، ده بيساعدهم في {b}، بس بيكلّفهم {c}.',btn:'ضيف جملتي لـ«خطتي»'}]},
+3:{t:'المراية: 3 كلمات',s:'اختار 3 كلمات بتوصفك، وبعدين ادّي الموبايل لزميلك يختار 3 شايفها فيك.',b:[{k:'mirror'}]},
+4:{t:'تختار أنهي طريقة؟',s:'لكل موقف: اختار الطريقة، وبعدين شوف الإجابة.',b:[{k:'quiz',items:[
+ ['مندوبين عايزين نفس المنطقة، والاتنين عندهم حق.',STYLES,0,'نتعاون — لازم الاتنين يقتنعوا. قول: «تعالوا نرسم الخريطة سوا.»'],
+ ['مندوب وعد عميل بخصم مش متوافق عليه.',STYLES,1,'أحسم — ده قانون الشركة. قول: «الخصم ده مش معتمد، وهنكلّم العميل سوا النهاردة.»'],
+ ['عميل قديم زعلان من شحنة صغيرة اتأخرت بسبب المخازن.',STYLES,4,'أتنازل — العلاقة أهم. قول: «حقك علينا، وهتابع الشحنة بنفسي.»'],
+ ['خناقة بين اتنين من الفريق في اجتماع الصبح.',STYLES,3,'أأجّل وبعدين نتعاون — «نقطة مهمة، نكمّلها إحنا التلاتة بعد الاجتماع.»'],
+ ['موزّع عايز يأخّر الدفع أسبوعين والمالية رافضة.',STYLES,2,'نقسمها — أسبوع زيادة قصاد جزء مقدّم، بعد ما تتفق مع المالية.']]}]},
+5:{t:'الخط: إنت واقف فين؟',s:'اقف على الخط في القاعة. وهنا سجّل لنفسك إنت فين (1 = مش موافق، 5 = موافق جدًا).',b:[
+ {k:'sliders',min:1,max:5,v:3,items:['بسأل فريقي عن رأيهم فيّا على طول','لما بختلف مع حد بحسم بسرعة','كل أسبوع بخصص وقت أعلّم فيه حد']},
+ {k:'form',f:[['x','حاجة واحدة هغيّرها مع فريقي','']],tpl:'من الخط: هغيّر {x}.',btn:'ضيفها لـ«خطتي»'}]},
+6:{t:'السؤال الشجاع',s:'سؤال واحد · شخص واحد · يوم واحد.',b:[
+ {k:'form',f:[['who','هسأل مين؟','محمود'],['day','يوم إيه؟','التلات'],['where','فين؟','في العربية في الطريق للزيارة'],['q','السؤال','إيه اللي بعمله وبيصعّب شغلك؟']],tpl:'يوم {day}، {where}، هسأل {who}: {q}',btn:'ضيفه لـ«خطتي»'},
+ {k:'say',v:'بدل «هسأل فريقي أكتر» ← «يوم التلات في العربية مع محمود هسأله: إيه اللي بعمله وبيصعّب شغلك؟»'}]},
+7:{t:'إنت بتقع في أنهي غلطة؟',s:'اختار غلطتك الأساسية، وشوف تعمل إيه بدلها الأسبوع ده.',b:[{k:'trap'}]},
+8:{t:'أسبوع كريم',s:'كريم مشغول بالبيع ومش لاقي وقت للإدارة. لكل مهمة: يعمل فيها إيه؟',b:[
+ {k:'quiz',items:[
+ ['يكتب تقارير الفريق بالليل',DO4,0,'يبطّلها: نموذج واحد للكل وشرط واضح.'],
+ ['يتابع أكبر 3 عملاء كل يوم',DO4,1,'يسلّم عميلين لمندوب شاطر ويروح معاه أول زيارتين.'],
+ ['نص ساعة مع كل واحد لوحده',DO4,2,'ميعاد ثابت كل أسبوع.'],
+ ['سعر استثنائي لموزّع',DO4,3,'ده قرار المدير بس.'],
+ ['الرد على شكوى موزّع المنوفية',DO4,1,'يسلّمها لمندوب المنطقة: يقدر يقرر إيه، وإمتى يرد.'],
+ ['ساعة تخطيط كل أسبوع',DO4,2,'يحجزها يوم الخميس.'],
+ ['يروح كل زيارات الفريق «عشان يطمّن»',DO4,0,'يروح زيارة واحدة متخططة عشان يعلّم.'],
+ ['الكلام الصعب مع زميل متأخر',DO4,3,'ماينفعش يسلّمها.']]},
+ {k:'form',f:[['x','حاجة واحدة هاخدها من كريم لأسبوعي','']],tpl:'من أسبوع كريم: {x}',btn:'ضيفها لـ«خطتي»'}]},
+9:{t:'اسأل وماتحلّش',s:'تلاتة: مدير · واحد من الفريق · واحد بيراقب. المدير يسأل بس.',b:[
+ {k:'list',h:'الـ5 أسئلة',v:['إنت عايز توصل لإيه؟','جرّبت إيه لحد دلوقتي؟','إيه الحلول اللي شايفها؟','محتاج مني إيه؟','هتعمل إيه، وإمتى؟']},
+ {k:'reveal',items:[['المزارع الزعلان','المزارع زعلان من نتيجة السماد اللي نصحناه بيه، وبيقول هيروح لشركة تانية.'],['الإصابة زادت','جرّبت المبيد الجديد والإصابة زادت. المزارع عايز حل قبل الرشّة الجاية بعد 10 أيام.'],['مندوب متأخر 30%','متأخر 30% عن التارجت، وبيقول المنطقة «نايمة» الموسم ده.']]},
+ {k:'counter',labels:['أسئلة المدير','كلام / حلول','سكت 3 ثواني'],note:'لو إنت اللي بتراقب: عدّ هنا. الهدف 3 أسئلة قصاد كل جملة.'}]},
+10:{t:'سلسلة «ليه؟»',s:'من يونيفرت لحد شغل المندوب الأسبوع ده — كل جملة مربوطة باللي قبلها بـ«عشان».',b:[
+ {k:'form',f:[['u','يونيفرت عايزة الموسم ده…',''],['t','فريقي هيحقق… (رقم)',''],['r','المندوب الأسبوع ده هيعمل…',''],['w','«وأنا مالي؟» — ردّك في جملتين','']],tpl:'وأنا مالي؟ {w}',btn:'ضيف ردّي لـ«خطتي»'}]},
+11:{t:'اعملوا الشكل بالكلام',s:'المدير بس يفتح الشكل. الفريق ضهره ليه.',b:[{k:'reveal',items:[['الجولة 1 (كلام بس)','سهم بيشاور على باب القاعة. ممنوع تشاور، وممنوع حد يسأل.'],['الجولة 2 (مسموح تسألوا)','مثلث وواحد قاعد في نصه. الفريق يسأل والمدير يرد.']]}]},
+12:{t:'مهاراتك',s:'قيّم نفسك من 1 لـ5 حسب اللي بتعمله على طول، مش إحساسك.',b:[{k:'skills'}]},
+13:{t:'رتّب الأسبوع',s:'لكل مهمة: اعملها دلوقتي، احجز لها، سلّمها، ولا بطّلها؟',b:[
+ {k:'quiz',items:[
+ ['موزّع بيقول هيوقف الطلبيات عشان شحنة اتأخرت',['اعملها دلوقتي','احجز لها','سلّمها','بطّلها'],0,'مستعجل ومهم: النهاردة.'],
+ ['تعلّم مندوب جديد يشرح المنتج',['اعملها دلوقتي','احجز لها','سلّمها','بطّلها'],1,'مهم ومش مستعجل: ده شغل المدير.'],
+ ['تجميع أرقام الزيارات في الشيت',['اعملها دلوقتي','احجز لها','سلّمها','بطّلها'],2,'سلّمه بنموذج واضح.'],
+ ['اجتماع أسبوعي من غير أجندة ولا قرار',['اعملها دلوقتي','احجز لها','سلّمها','بطّلها'],3,'بطّله أو خلّيه ربع ساعة بقرار.'],
+ ['خطة الموسم الجاي للمنطقة',['اعملها دلوقتي','احجز لها','سلّمها','بطّلها'],1,'لو أجّلته هيبقى مشكلة.'],
+ ['مراجعة نفس التقرير مرتين',['اعملها دلوقتي','احجز لها','سلّمها','بطّلها'],3,'تكرار: بطّلها.']]},
+ {k:'form',f:[['s','حاجة من أسبوعي هبطّلها',''],['d','حاجة هسلّمها لحد',''],['p','حاجة هحجز لها ميعاد ثابت','']],tpl:'هبطّل: {s} · هسلّم: {d} · هحجز ميعاد لـ: {p}',btn:'ضيفهم لـ«خطتي»'}]},
+14:{t:'تسليم الشغل',s:'أنهي مستوى؟ وبعدين سلّم شغلانة حقيقية لزميلك بصوتك.',b:[
+ {k:'quiz',items:[
+ ['مندوب بقاله شهرين، هيعرض مبيد جديد لأول مرة',LV,1,'مستوى 2: اشرح إزاي وليه، وروح معاه أول زيارة.'],
+ ['مندوب قديم مع موزّع يعرفه من 5 سنين',LV,4,'مستوى 5: «قرّر إنت، وأنا موجود».'],
+ ['ترتيب خطوط الزيارات، والمندوب عارف الطرق كويس',LV,2,'مستوى 3: اسأله الأول، وبعدين قرّر واشرح.'],
+ ['تخزين عينات المبيدات في مخزن موزّع',LV,0,'مستوى 1: الأمان مفيهوش نقاش.']]},
+ {k:'form',f:[['task','الشغلانة','تقرير التحصيل كل أسبوع'],['who','لمين؟','سارة'],['out','المطلوب وليه مهم',''],['dec','يقرر إيه لوحده؟',''],['fu','هنتابع إمتى؟','الخميس 2 الضهر']],tpl:'هسلّم {task} لـ{who} خلال 3 أيام — المطلوب: {out} — نتابع: {fu}',btn:'ضيفها لـ«خطتي»'}]},
+15:{t:'الكاميرا: تصرف ولا حُكم؟',s:'لو الكاميرا تقدر تصوّره = تصرف. لو رأي أو صفة = حُكم.',b:[
+ {k:'quiz',items:[
+ ['«إنت مش مركّز في التقارير.»',['تصرف','حُكم'],1,'«مش مركّز» ده رأيك، مش حاجة شفتها.'],
+ ['«في مكالمة المزارع يوم الحد اتكلمت 11 دقيقة من 13.»',['تصرف','حُكم'],0,'ممكن يتقاس ويتصوّر.'],
+ ['«لازم تهتم بالعميل أكتر.»',['تصرف','حُكم'],1,'أمنية من غير تصرف واضح.'],
+ ['«وصلت لاجتماع الصبح 9:25 والميعاد 9:00، مرتين الأسبوع ده.»',['تصرف','حُكم'],0,'الكاميرا تصوّره.'],
+ ['«إنت دايمًا متأخر.»',['تصرف','حُكم'],1,'«دايمًا» بتخليها هجوم.'],
+ ['«شغل كويس، استمر.»',['تصرف','حُكم'],1,'مدح عام مش بيعلّم حاجة.']]},
+ {k:'form',f:[['s','1 · فين وإمتى؟','في زيارة الموزّع يوم الاتنين…'],['b','2 · عمل إيه؟','قلت السعر قبل الفايدة…'],['i','3 · أثّر إزاي؟','فالعميل طلب خصم على طول…']],tpl:'ملاحظة هقولها: {s}، {b}، {i}. إنت شايف الموضوع إزاي؟',btn:'ضيفها لـ«خطتي»'}]},
+16:{t:'الكلام الصعب مع زميل قديم',s:'تلاتة: مدير · زميل قديم · واحد بيراقب. 5 دقايق لكل جولة.',b:[
+ {k:'reveal',items:[['كارت الصحوبية','مش بيحدّث سيستم الزيارات للمرة التالتة، ويقولك: «من إمتى إحنا رسميين مع بعض كده؟»'],['«أنا فاهم أكتر منك»','«أنا شغال في المنطقة دي من قبل ما إنت تيجي.»'],['قدام الناس','«إنت قررت كده عشان تريّح صحابك؟» — في اجتماع الصبح.'],['بيروح لمديرك','على طول بيروح لمديرك ياخد القرار.']]},
+ {k:'check',h:'لو إنت اللي بتراقب: علّم على اللي حصل',v:['قال الموقف والتصرف بالظبط','سأل زميله عن رأيه','فضل هادي لما اتعارض','خلصوا باتفاق وميعاد']}]},
+17:{t:'في العربية: علّم بالأسئلة',s:'إنت والمندوب رايحين لموزّع مهم. ربع ساعة. اسأل، ماتقولش الحل.',b:[
+ {k:'list',h:'الـ4 خطوات',v:['عايز إيه؟ «عايز تخرج بإيه من الزيارة؟»','إحنا فين؟ «حصل إيه آخر مرة؟ جرّبت إيه؟»','إيه الطرق؟ «إيه الحلول قدامك؟ وإيه كمان؟»','هتعمل إيه؟ «هتعمل إيه بالظبط؟ وإمتى؟ محتاج مني إيه؟»']},
+ {k:'counter',labels:['طرق من المندوب','طرق من المدير','أسئلة'],note:'الهدف: 3 طرق على الأقل من المندوب نفسه.'}]},
+18:{t:'استشارة التلاتة',s:'واحد عنده مشكلة واتنين بيساعدوه. 6 دقايق لكل جولة.',b:[{k:'steps',v:['احكي مشكلة حقيقية (دقيقة).','الاتنين يسألوا عشان يفهموا — من غير نصايح (دقيقة).','صاحب المشكلة يدّي ضهره ويسمع، والاتنين يتكلموا في الحلول (3 دقايق).','يلف ويقول أهم فكرة خدها، وبعدين غيّروا (دقيقة).']}]},
+19:{t:'الكلام الصريح',s:'جهّز جملة لكل خطوة بكلامك العادي، وقولها لزميل بيمثّل الشخص.',b:[
+ {k:'form',f:[['p','مين؟ (الاسم الأول بس)',''],['d','يوم القعدة',''],['a','1 · قول اللي حصل','كنا شغالين مع بعض، ودلوقتي دوري اتغيّر…'],['c','2 · وضّح','أنا مسؤول دلوقتي عن…'],['q','3 · اسأل','إيه اللي يساعدك تقدّم أحسن ما عندك؟'],['g','4 · اتفقوا','نتفق على حاجتين ونراجع يوم…']],tpl:'هقعد مع {p} يوم {d} — أبدأ بـ: «{a}»',btn:'ضيفها لـ«خطتي»'},
+ {k:'say',v:'«عايز أحافظ على اللي بيننا، ومحتاج برضه أكون واضح إن دوري اتغيّر — وعايز أسمع إنت شايفها إزاي.»'}]},
+20:{t:'فريقك عامل إزاي؟',s:'قيّم فريقك من 0 لـ10. لوحدك — محدش شايف.',b:[{k:'team'}]},
+21:{t:'نعدّ لحد 20',s:'حط الموبايل في جيبك واقف في الدايرة 🙂',b:[{k:'steps',v:['كل واحد يقول رقم واحد كل مرة.','ممنوع تتفقوا على ترتيب في الجولة 1.','اتنين قالوا رقم مع بعض = نبدأ من 1.','الجولة 2: واحد يظبط الإيقاع بهدوء.']}]},
+22:{t:'وقتك بيروح فين؟',s:'وزّع أسبوعك اللي فات على 100%.',b:[{k:'time'}]},
+23:{t:'الحجارة الكبيرة الأول',s:'حجرة = أهم حاجة كمدير · زلط = حاجات مهمة · رمل = زحمة اليوم.',b:[
+ {k:'form',f:[['r','حجرتي (الأهم)','أعلّم مندوبين يبقوا زي أشطر مندوب'],['p','الزلط','قعدة أسبوعية · زيارة مع مندوب · ساعة تخطيط'],['s','الرمل اللي هسيبه','أرد على كل رسالة على طول']],tpl:'حجرتي: {r} · الزلط: {p} · هسيب: {s}',btn:'ضيفها لـ«خطتي»'},
+ {k:'say',v:'افتح التقويم دلوقتي واحجز ميعاد ثابت لحجرتك.'}]},
+24:{t:'«خطتي»',s:'رتّب خطتك وابعتها على واتساب.',go:'plan'},
+25:{t:'من لوحدك للقاعة',s:'«إيه الحاجة اللي فريقي هيلاحظها فيّا خلال شهر؟»',b:[{k:'form',share:1,f:[['x','جملتي','']],tpl:'خلال شهر فريقي هيلاحظ: {x}',btn:'ضيفها لـ«خطتي»'}]},
+26:{t:'جملتين قدام الكل',s:'حاجة هتغيّرها، وحاجة هتطلبها من مديرك.',b:[{k:'form',f:[['b','الحاجة اللي هغيّرها من يوم الحد',''],['w','وفريقي هيلاحظ لأن…',''],['ask','الحاجة اللي هطلبها من مديري','يراجع خطتي معايا بعد شهر']],tpl:'هغيّر: {b} (فريقي هيلاحظ لأن {w}) · هطلب من مديري: {ask}',btn:'ضيفها لـ«خطتي»'}]},
+};
+
+const TRAPS=[['السوبرمان','«أسرع لو عملتها بنفسي.»','اختار حاجة كنت هتعملها بنفسك، وسلّمها لحد مع المطلوب وميعاد متابعة.'],['الصاحب','«مش عايز أحرجه، هعدّيها المرة دي.»','كلّمه بصراحة خلال يومين من الموقف.'],['اللي ماسك كل حاجة','«لازم أراجع كل حاجة قبل ما تطلع.»','اتفقوا على ميعادين متابعة بس.'],['المدير اللي مش موجود','«مشغول، نتكلم الأسبوع الجاي.»','احجز نص ساعة ثابتة مع كل واحد — وماتلغيهاش.'],['الشديد زيادة','«أنا المسؤول ودي قراري.»','اسأل واحد من فريقك عن رأيه قبل قرارك الجاي.']];
+const SK=['التخطيط','تسليم الشغل','التواصل','الملاحظة','التعليم','القرار'];
+const FL=['الثقة','النقاش الصريح','الالتزام','المحاسبة','نتيجة الفريق'];
+const FLACT={'الثقة':'اعترف بغلطة واحدة قدام الفريق.','النقاش الصريح':'قبل أي قرار اسأل: «مين شايف إن ده غلط؟» واستنى 10 ثواني.','الالتزام':'اقفل كل اجتماع بـ: مين هيعمل إيه وإمتى.','المحاسبة':'خلّي الكل شايف مين وعد بإيه.','نتيجة الفريق':'احتفل بنجاح الفريق قبل البطولة الفردية.'};
+
+const TRAPMIND=['بتثق في نفسك أكتر من فريقك — النتيجة بتطلع أسرع النهاردة، بس الفريق مش بيكبر.','العلاقة عندك أهم من الوضوح — الفريق بيحبك، بس مش عارف المطلوب بالظبط.','الجودة عندك قبل الثقة — الفريق بيستنى مراجعتك في كل خطوة.','زحمة الشغل بتاكل وقت الناس — الفريق بيحس إنه لوحده.','بتثبّت دورك الجديد بالسلطة — الناس بتنفّذ، بس مش بتقول رأيها.'];
+const STYLE_MIND={'نتعاون':'بتدوّر على حل يرضي الكل — قوة في القرارات الكبيرة، بس ممكن تبطّأ القرار البسيط.','أحسم':'بتحب الوضوح والسرعة — مهم في الأمان والأسعار، بس لو بقت عادة الفريق هيسكت.','نقسمها':'عملي وبتدوّر على نص الطريق — سريع، بس ساعات بيضيّع الحل الأحسن.','أأجّل':'بتدّي الموقف وقت يهدى — مفيد، بس لو بقت عادة المشكلة بتكبر.','أتنازل':'بتحافظ على العلاقة — قوة مع العملاء، بس هتتعب لو بتتنازل على طول.'};
+const score=(p,a)=>p.filter((x,i)=>x===a[i]).length;
+function bias(p,a,opts,map){const w={};p.forEach((x,i)=>{if(x!==a[i])w[x]=(w[x]||0)+1});const k=Object.keys(w).sort((x,y)=>w[y]-w[x])[0];return k===undefined?null:{o:opts[k],t:map[k],c:w[k]}}
+const RES={
+4:(p,a)=>{const c={};p.forEach(x=>{c[STYLES[x]]=(c[STYLES[x]]||0)+1});const top=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];return `<p>اخترت الطريقة المناسبة في <b>${score(p,a)} من ${a.length}</b> مواقف.</p><p>أكتر طريقة رجعت لها: <b>${esc(top)}</b> (${c[top]} مرات). ${esc(STYLE_MIND[top])}</p><p>${c[top]>=3?'لما طريقة واحدة تتكرر كتير، غالبًا هي اللي بتختارك مش إنت اللي بتختارها.':'بتنوّع حسب الموقف — ده بالظبط المطلوب.'}</p>`},
+8:(p,a)=>{const b=bias(p,a,DO4,['بتشيل حاجات بسرعة — اتأكد إن اللي بتشيله مش شغل المدير.','بتسلّم حتى الحاجات اللي لازم تفضل معاك، زي القرارات الحساسة.','بتأجّل بالحجز — اتأكد إن المستعجل فعلًا يستنى.','بتميل تمسك الحاجات بنفسك — دي علامة غلطة «السوبرمان»: أسرع النهاردة، أبطأ الشهر الجاي.']);return `<p>رتّبت <b>${score(p,a)} من ${a.length}</b> زي مدير.</p>`+(b?`<p>أكتر اختيار غلطت فيه: <b>${esc(b.o)}</b>. ${esc(b.t)}</p>`:'<p>رتّبت أسبوع كريم زي مدير — طبّق نفس الفلتر على أسبوعك.</p>')},
+13:(p,a)=>{const b=bias(p,a,['اعملها دلوقتي','احجز لها','سلّمها','بطّلها'],['الزحمة بتشدّك — بتشوف كل حاجة مستعجلة. اسأل نفسك: «هيحصل إيه لو استنت يومين؟»','بتحب تأجّل وتحجز — اتأكد إن المستعجل المهم بيتعمل في يومه.','بتسلّم بسهولة — كويس، بس فيه حاجات مهمة لازم تفضل معاك.','بتشيل حاجات بسرعة — اتأكد إنك مش بتشيل المهم اللي مش مستعجل.']);return `<p>رتّبت <b>${score(p,a)} من ${a.length}</b> صح.</p>`+(b?`<p>أكتر حاجة بتميل لها: <b>${esc(b.o)}</b>. ${esc(b.t)}</p>`:'<p>بتفرّق كويس بين المستعجل والمهم.</p>')},
+14:(p,a)=>{const d=p.reduce((s,x,i)=>s+(x-a[i]),0)/a.length;return `<p>اخترت المستوى المناسب في <b>${score(p,a)} من ${a.length}</b>.</p><p>${d<-0.4?'بتميل <b>تمسك القرار</b> أكتر من اللازم — الفريق هيستناك في كل خطوة. جرّب تطلع مستوى مع الناس القديمة.':d>0.4?'بتميل <b>تسيب القرار بدري</b> — الشخص الجديد ممكن يتوه. انزل مستوى مع الناس الجديدة.':'بتقرا الشخص والموقف كويس — ده جوهر تسليم الشغل.'}</p>`},
+15:(p,a)=>{let j=0,b=0;p.forEach((x,i)=>{if(a[i]===1&&x===0)j++;if(a[i]===0&&x===1)b++});return `<p>فرّقت صح في <b>${score(p,a)} من ${a.length}</b>.</p><p>${j?'ساعات بتشوف رأيك كأنه حقيقة — والشخص هيدافع بدل ما يسمع. اسأل نفسك: «الكاميرا تقدر تصوّرها؟»':b?'شديد في الفرز — كويس، بس الوصف الدقيق نفسه ملاحظة سليمة.':'عينك بتفرّق بين اللي حصل ورأيك فيه — دي أساس أي ملاحظة كويسة.'}</p>`},
+};
+function RES5(v){const [ask,dec,teach]=v;const L=[];
+L.push(ask<=2?'نادرًا بتسأل فريقك عن رأيهم فيك — غالبًا فيه حاجات مش بتوصلك.':ask>=4?'بتسأل فريقك عن رأيهم كتير — ده بيفتح باب للصراحة.':'بتسأل أحيانًا — خلّيها عادة أسبوعية.');
+L.push(dec>=4?'بتحسم بسرعة وقت الخلاف — قوة في المواقف الواضحة، بس اسأل الأول في القرارات اللي محتاجة التزام.':dec<=2?'بتاخد وقتك قبل ما تحسم — كويس، بس ماتأخرش القرار لحد ما يكبر.':'بتحسم حسب الموقف.');
+L.push(teach<=2?'وقتك رايح للبيع والمتابعة أكتر من تعليم الفريق — طبيعي لمدير جديد، وده اللي هيتغير.':teach>=4?'بتخصص وقت للتعليم — ده من أهم شغل المدير.':'بتعلّم لما يكون فيه وقت — حدّد له ميعاد ثابت.');
+const sum=teach<=2&&dec>=4?'لسه بتفكر كأشطر مندوب: تحسم وتنجز بنفسك.':ask>=4&&teach>=4?'بتفكر كمدير بيبني فريق.':'إنت في النص بين المندوب الشاطر والمدير — طبيعي في أول سنة.';
+return `<ul class="steps">${L.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>طريقة تفكيرك دلوقتي:</b> ${sum}</p>`}
+const SKMIND={'التخطيط':'بتفكر بالترتيب: إيه الأهم الأول.','تسليم الشغل':'بتفكر بالفريق: مين يقدر يعمل إيه.','التواصل':'بتفكر بالناس: الكل لازم يكون فاهم.','الملاحظة':'بتشوف التفاصيل وبتقولها.','التعليم':'بتفكر في بكرة: إزاي الفريق يكبر.','القرار':'بتفكر بالحسم: لازم نتحرك.'};
+function RES12(v,f){const mx=Math.max(...v),mn=Math.min(...v);if(mx===mn)return '<p>كل مهاراتك واخدة نفس الرقم. حرّك المؤشرات تاني بأمانة: إيه اللي بتعمله على طول فعلًا، وإيه اللي بتعمله ساعات؟</p>';const hi=SK[v.indexOf(mx)],lo=SK[v.indexOf(mn)];const work=(v[0]+v[5])/2,people=(v[1]+v[3]+v[4])/3;
+let t=`<p><b>أقوى مهارة:</b> ${hi} — ${SKMIND[hi]}</p><p><b>أقل مهارة:</b> ${lo} — دي المساحة اللي ممكن تكسب منها أكتر.</p>`;
+t+=`<p>${work-people>=1?'بتميل لـ<b>إدارة الشغل</b> (تخطيط وقرارات) أكتر من <b>إدارة الناس</b> (تسليم وملاحظة وتعليم).':people-work>=1?'بتميل لـ<b>إدارة الناس</b> أكتر من إدارة الشغل — اتأكد إن الأولويات والقرارات واضحة.':'متوازن بين إدارة الشغل وإدارة الناس.'}</p>`;
+if(mx-mn>=3)t+='<p>فيه فرق كبير بين أقوى وأضعف مهارة — ركّز على واحدة بس.</p>';
+if(f===v.indexOf(mn))t+='<p>اخترت تشتغل على أضعف مهارة — منطقي.</p>';else if(f===v.indexOf(mx))t+='<p>اخترت أقوى مهارة — ممكن، بس فكّر في أضعف واحدة لو بتأثر على فريقك.</p>';
+return t}
+function RES20(v){const [tr,db,cm,ac,rs]=v;const avg=v.reduce((a,b)=>a+b,0)/5;const L=[];
+if(tr>=7&&db<=5)L.push('فريقك مرتاح لبعض بس مش صريح — بيتفقوا قدامك، وبيختلفوا برّه الاجتماع.');
+if(cm>=db+2)L.push('شايف الفريق ملتزم أكتر ما هو صريح — الالتزام من غير نقاش ممكن يبقى موافقة شكلية.');
+if(tr<=5)L.push('الثقة هي الأساس — من غيرها مفيش نقاش ولا محاسبة. ابدأ بنفسك: اعترف بغلطة.');
+if(ac<=5)L.push('المحاسبة ضعيفة — غالبًا المدير هو الوحيد اللي بيحاسب.');
+if(rs<=5)L.push('النتيجة الجماعية ضعيفة — غالبًا كل واحد شغال على رقمه.');
+if(!L.length)L.push(avg>=7?'شايف فريقك في حالة كويسة — اسألهم: هم شايفينها كده؟':'الصورة متوسطة — ابدأ من أول دور ضعيف من تحت.');
+return `<ul class="steps">${L.map(x=>`<li>${x}</li>`).join('')}</ul><p class="mut">ده رأيك إنت في الفريق — مش رأي الفريق.</p>`}
+function RES22(v){const s=v.reduce((a,b)=>a+b,0)||1;const m=Math.round((v[1]+v[2])/s*100),r=Math.round(v[3]/s*100);
+let t=`<p><b>${m}% من وقتك إدارة.</b> ${m<30?'وقتك أغلبه شغل بإيدك — لسه بتفكر كأشطر مندوب. طبيعي في الأول، بس فريقك محتاجك مدير.':m<50?'إنت في مرحلة الانتقال: قرّبت من النص.':'بتفكر كمدير: وقتك رايح للفريق والتخطيط.'}</p>`;
+if(r>=30)t+=`<p>الورق والتقارير واكلين ${r}% — سلّم جزء منهم بنموذج واضح.</p>`;return t}
+let uid=0;
+const R={
+steps:b=>`<div class="box"><h3>تعمل إيه؟</h3><ol class="steps">${b.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`,
+list:b=>`<div class="box"><h3>${esc(b.h)}</h3><ol class="steps">${b.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`,
+say:b=>`<div class="say">${esc(b.v)}</div>`,
+form:(b,n)=>{const id='f'+(uid++);return `<div class="box" data-form="${id}" data-a="${n}" data-tpl="${esc(b.tpl)}">${b.f.map(([k,l,p])=>`<label for="${id}-${k}">${esc(l)}</label><input type="text" id="${id}-${k}" data-k="${k}" placeholder="${p?esc('مثال: '+p):''}">`).join('')}<div class="row"><button class="btn" data-save="${id}">${esc(b.btn)}</button>${b.share?`<button class="btn2" data-share="${id}">ابعتها للشاشة من غير اسم</button>`:''}</div></div>`},
+quiz:b=>`<div class="box" data-quiz>${b.items.map(([q,o,a,w],i)=>`<div class="q" data-ans="${a}"><p>${esc(q)}</p><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}">${esc(x)}</button>`).join('')}</div><div class="why">${esc(w)}</div></div>`).join('')}<div class="qres"></div></div>`,
+reveal:b=>`<div class="box">${b.items.map(([h,t])=>`<div class="card2"><button class="btn2" data-rev>${esc(h)} ◂ اضغط</button><p class="hid" style="margin:8px 0 0">${esc(t)}</p></div>`).join('')}</div>`,
+counter:b=>`<div class="box"><h3>عدّاد</h3><p class="mut">${esc(b.note)}</p><div class="ctr">${b.labels.map(l=>`<div><span class="mut">${esc(l)}</span><b>0</b><div class="row" style="justify-content:center;margin:0"><button class="btn2" data-c="-1" aria-label="ناقص">−</button><button class="btn" data-c="1" aria-label="زائد">+</button></div></div>`).join('')}</div></div>`,
+check:b=>`<div class="box ck"><h3>${esc(b.h)}</h3>${b.v.map((x,i)=>`<label><input type="checkbox">${esc(x)}</label>`).join('')}</div>`,
+sliders:b=>`<div class="box">${b.items.map(x=>`<div class="sl"><span>${esc(x)}</span><input type="range" min="${b.min}" max="${b.max}" value="${b.v}" data-s5><output>${b.v}</output></div>`).join('')}<div class="row"><button class="btn" id="s5go">شوف نتيجتك</button></div><p class="live">رقمك بيروح للشاشة من غير اسم — بيظهر متوسط القاعة بس.</p><div id="s5res"></div></div>`,
+mirror:()=>`<div class="box"><h3>1 · إنت: اختار 3 كلمات بتوصفك</h3><div class="chips" data-mset="me">${WORDS.map(w=>`<button class="chip">${esc(w)}</button>`).join('')}</div></div><div class="box"><h3>2 · زميلك: يختار 3 كلمات شايفها فيك</h3><div class="chips" data-mset="peer">${WORDS.map(w=>`<button class="chip">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" id="mres">شوف النتيجة</button></div><div id="mout"></div></div>`,
+trap:()=>`<div class="box"><h3>غلطتي الأساسية</h3><div class="opts">${TRAPS.map((t,i)=>`<button class="opt" data-trap="${i}">${esc(t[0])}</button>`).join('')}</div><div id="tout"></div></div>`,
+skills:()=>`<div class="box">${SK.map(x=>`<div class="sl"><span>${esc(x)}</span><input type="range" min="1" max="5" value="3" data-sk><output>3</output></div>`).join('')}<p id="skout" class="mut"></p><label for="skpick">المهارة اللي هشتغل عليها 3 شهور</label><select id="skpick">${SK.map(x=>`<option>${esc(x)}</option>`).join('')}</select><div class="row"><button class="btn2" id="skgo">شوف نتيجتك</button><button class="btn" id="sksave">ضيفها لـ«خطتي»</button></div><p class="live">أرقامك بتروح للشاشة من غير اسم — بيظهر متوسط القاعة بس.</p><div id="skres"></div></div>`,
+team:()=>`<div class="box">${FL.map(x=>`<div class="sl"><span>${esc(x)}</span><input type="range" min="0" max="10" value="5" data-fl><output>5</output></div>`).join('')}<div id="flout" class="card2"></div><div class="row"><button class="btn2" id="flgo">شوف نتيجتك</button><button class="btn" id="flsave">ضيف الخطوة لـ«خطتي»</button></div><p class="live">أرقامك بتروح للشاشة من غير اسم — بيظهر متوسط القاعة بس.</p><div id="flres"></div></div>`,
+time:()=>`<div class="box">${['شغل بإيدي','توجيه وتعليم الفريق','تخطيط','تقارير وورق','حاجات تانية'].map((x,i)=>`<div class="sl"><span>${esc(x)}</span><input type="range" min="0" max="100" step="5" value="${[50,15,10,20,5][i]}" data-tm><output></output></div>`).join('')}<p>المجموع: <b id="tsum"></b>%</p><div class="card2"><div class="big" id="tmg"></div><div id="tgap"></div></div><label for="ts">حاجة هبطّلها</label><input type="text" id="ts"><label for="td">حاجة هسلّمها لحد</label><input type="text" id="td"><div class="row"><button class="btn2" id="tgo">شوف نتيجتك</button><button class="btn" id="tsave">ضيفها لـ«خطتي»</button></div><p class="live">التوزيع بيروح للشاشة من غير اسم — بيظهر متوسط القاعة بس.</p><div id="tres"></div><p class="mut">وبعدين افتح التقويم واحجز القعدات الفردية وساعة التخطيط للأسبوع الجاي.</p></div>`,
+};
+
+function home(){
+ $('#htitle').textContent='مدير لأول مرة';$('#hsub').textContent='صفحتك في التدريب. اللي تكتبه هنا بيفضل على موبايلك إنت بس.';
+ $('#app').innerHTML=`<p class="lead" style="margin-top:12px">اختار رقم النشاط اللي على الشاشة.</p><div class="grid">${Object.entries(A).map(([n,a])=>`<a class="tile" href="#a${n}"><b>${n}</b><span>${esc(a.t)}</span></a>`).join('')}</div>`;
+}
+function act(n){
+ const a=A[n];if(!a)return home();if(a.go)return plan();
+ $('#htitle').textContent=a.t;$('#hsub').textContent='نشاط '+n+' من 26';
+ $('#app').innerHTML=`<a class="back" href="#home">→ كل الأنشطة</a><span class="tag">نشاط ${n}</span><h2>${esc(a.t)}</h2><p class="lead">${esc(a.s)}</p>${a.b.map(b=>R[b.k](b,n)).join('')}`;
+ wire(n);
+}
+function wire(n){
+ document.querySelectorAll('[data-save]').forEach(btn=>btn.onclick=()=>{const box=document.querySelector(`[data-form="${btn.dataset.save}"]`);let t=box.dataset.tpl,empty=true;box.querySelectorAll('input').forEach(i=>{const v=i.value.trim();if(v)empty=false;t=t.split('{'+i.dataset.k+'}').join(v||'…')});if(empty)return toast('اكتب الأول');addPlan(+box.dataset.a,t)});
+ document.querySelectorAll('[data-share]').forEach(btn=>btn.onclick=()=>{const box=document.querySelector(`[data-form="${btn.dataset.share}"]`);const o={};let any=false;box.querySelectorAll('input').forEach(i=>{o[i.dataset.k]=i.value.trim().slice(0,200);if(o[i.dataset.k])any=true});if(!any)return toast('اكتب الأول');send(+box.dataset.a,o)});
+ document.querySelectorAll('[data-quiz]').forEach(qz=>{const qs=[...qz.querySelectorAll('.q')];const picks=qs.map(()=>null);
+  qs.forEach((q,qi)=>q.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(picks[qi]!==null)return;picks[qi]=+o.dataset.j;const ok=picks[qi]===+q.dataset.ans;o.classList.add(ok?'ok':'no');q.querySelector(`.opt[data-j="${q.dataset.ans}"]`).classList.add('ok');q.querySelector('.why').classList.add('on');
+   if(picks.every(x=>x!==null)){const ans=qs.map(x=>+x.dataset.ans);if(RES[n])showRes(n,qz.querySelector('.qres'),RES[n](picks,ans));send(n,{p:picks},true)}}))});
+ document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>b.nextElementSibling.classList.toggle('hid'));
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const v=b.closest('div').parentElement.querySelector('b');v.textContent=Math.max(0,+v.textContent+ +b.dataset.c)});
+ document.querySelectorAll('.sl input').forEach(r=>{const o=r.nextElementSibling;const f=()=>{o.textContent=r.value};r.addEventListener('input',f);f()});
+ document.querySelectorAll('[data-mset] .chip').forEach(c=>c.onclick=()=>{const set=c.parentElement;if(!c.classList.contains('on')&&set.querySelectorAll('.on').length>=3)return toast('3 كلمات بس');c.classList.toggle('on')});
+ const s5=$('#s5go');if(s5)s5.onclick=()=>{const v=[...document.querySelectorAll('[data-s5]')].map(x=>+x.value);showRes(5,$('#s5res'),RES5(v));send(5,{v})};
+ const mres=$('#mres');if(mres)mres.onclick=()=>{const g=s=>[...document.querySelectorAll(`[data-mset="${s}"] .on`)].map(x=>x.textContent);const me=g('me'),pe=g('peer');const blind=pe.filter(w=>!me.includes(w)),both=pe.filter(w=>me.includes(w));
+  $('#mout').innerHTML=`<div class="card2"><b>إحنا الاتنين قلناها:</b> ${esc(both.join('، ')||'—')}</div><div class="card2"><b>زميلك قالها وإنت لأ (مش شايفها في نفسك):</b> ${esc(blind.join('، ')||'—')}</div><p class="mut">قول بس: «شكرًا — هفكر فيها».</p><div class="row"><button class="btn" id="msave">ضيفها لـ«خطتي»</button></div>`;
+  $('#msave').onclick=()=>addPlan(3,'حاجة مش شايفها في نفسي: '+(blind.join('، ')||'—'))};
+ document.querySelectorAll('[data-trap]').forEach(b=>b.onclick=()=>{const t=TRAPS[+b.dataset.trap];document.querySelectorAll('[data-trap]').forEach(x=>x.classList.toggle('ok',x===b));$('#tout').innerHTML=`<div class="card2"><b>بتقول لنفسك:</b> ${esc(t[1])}</div><div class="card2"><b>الأسبوع ده هعمل:</b> ${esc(t[2])}</div><div class="row"><button class="btn" id="trsave">ضيفها لـ«خطتي»</button></div>`;$('#trsave').onclick=()=>addPlan(7,`غلطتي: ${t[0]} — الأسبوع ده: ${t[2]}`);mem.res[7]=`غلطتي الأساسية: ${t[0]} — ${TRAPMIND[+b.dataset.trap]}`;keep();$('#tout').insertAdjacentHTML('beforeend',`<div class="res"><h3>بتقول عن طريقة تفكيرك</h3><p>${esc(TRAPMIND[+b.dataset.trap])}</p><p class="mut">${NOTE}</p></div>`);send(7,{i:+b.dataset.trap})});
+ const sk=document.querySelectorAll('[data-sk]');if(sk.length){const f=()=>{const v=[...sk].map(x=>+x.value);const lo=SK[v.indexOf(Math.min(...v))];$('#skout').textContent='أقل مهارة دلوقتي: '+lo+'. اختار المهارة اللي ليها أكبر أثر على فريقك.'};sk.forEach(x=>x.addEventListener('input',f));f();$('#sksave').onclick=()=>addPlan(12,'المهارة اللي هشتغل عليها 3 شهور: '+$('#skpick').value);$('#skgo').onclick=()=>{const v=[...sk].map(x=>+x.value);const f=SK.indexOf($('#skpick').value);showRes(12,$('#skres'),RES12(v,f));send(12,{v,f})}}
+ const fl=document.querySelectorAll('[data-fl]');if(fl.length){let weak='';const f=()=>{const v=[...fl].map(x=>+x.value);let i=v.findIndex(x=>x<6);if(i<0)i=v.indexOf(Math.min(...v));weak=FL[i];$('#flout').innerHTML=`<b>ابدأ بـ: ${esc(weak)}</b><br>${esc(FLACT[weak])}<br><span class="mut">كل دور مبني على اللي تحته، فبنبدأ من أول دور ضعيف من تحت.</span>`};fl.forEach(x=>x.addEventListener('input',f));f();$('#flsave').onclick=()=>addPlan(20,`فريقي: ابدأ بـ${weak} — ${FLACT[weak]}`);$('#flgo').onclick=()=>{const v=[...fl].map(x=>+x.value);showRes(20,$('#flres'),RES20(v));send(20,{v})}}
+ const tm=document.querySelectorAll('[data-tm]');if(tm.length){const f=()=>{const v=[...tm].map(x=>+x.value);const s=v.reduce((a,b)=>a+b,0);const m=s?Math.round((v[1]+v[2])/s*100):0;$('#tsum').textContent=s;$('#tmg').textContent=m+'% إدارة';$('#tgap').textContent=m>=50?'كويس — حافظ عليها.':`ناقصك ${50-m}% عشان توصل للنص.`};tm.forEach(x=>x.addEventListener('input',f));f();$('#tsave').onclick=()=>{const s=$('#ts').value.trim(),d=$('#td').value.trim();if(!s&&!d)return toast('اكتب الأول');addPlan(22,`وقتي: ${$('#tmg').textContent} — هبطّل: ${s||'…'} · هسلّم: ${d||'…'}`)};$('#tgo').onclick=()=>{const v=[...tm].map(x=>+x.value);showRes(22,$('#tres'),RES22(v));send(22,{v})}}
+}
+function plan(){
+ $('#htitle').textContent='«خطتي»';$('#hsub').textContent='كل اللي ضفته النهاردة. رتّبها وابعتها على واتساب.';
+ const b=mem.box||{};
+ const F=[['stop','1 · هبطّل','العادة القديمة اللي هتبطّلها'],['start','2 · هبدأ','اللي هتبدأ تعمله كمدير'],['hand','3 · هسلّم','الشغلانة اللي هتسلّمها لحد'],['help','4 · هيساعدني','مين هيساعدك وهتطلب منه إيه'],['when','لما…','مندوب يجيلي بمشكلة'],['do','هعمل…','أسأل 3 أسئلة قبل أي حل'],['from','من يوم…','الحد الجاي']];
+ $('#app').innerHTML=`<a class="back" href="#home">→ كل الأنشطة</a><h2>«خطتي»</h2><p class="lead">حاجة واحدة · شخص واحد · ميعاد واحد.</p>
+ <div class="box"><h3>اللي ضفته النهاردة (${mem.plan.length})</h3>${mem.plan.length?`<ol class="steps pl">${mem.plan.map(p=>`<li><span class="mut">نشاط ${p.a}:</span> ${esc(p.t)}</li>`).join('')}</ol>`:'<p class="mut">لسه مفيش. من كل نشاط اضغط «ضيفها لـ«خطتي»».</p>'}</div>
+ ${Object.keys(mem.res||{}).length?`<div class="box"><h3>صورتي النهاردة (ليك إنت بس)</h3><ul class="pl">${Object.entries(mem.res).map(([k,v])=>`<li><span class="mut">نشاط ${k}:</span> ${esc(v.replace(/ده انعكاس.*$/,''))}</li>`).join('')}</ul></div>`:''}<div class="box"><h3>رتّبها في 4 خانات</h3>${F.map(([k,l,p])=>`<label for="pb-${k}">${esc(l)}</label><input type="text" id="pb-${k}" data-pb="${k}" placeholder="${esc('مثال: '+p)}" value="${esc(b[k]||'')}">`).join('')}</div>
+ <div class="row"><a class="btn3" id="wa" style="text-decoration:none;padding:10px 16px;border-radius:12px" href="#">ابعتها على واتساب</a><button class="btn" id="cp">انسخها</button><button class="btn2" id="clr">امسح الكل</button></div>
+ <p class="mut">واتساب هيفتح برّه الصفحة. ابعتها لنفسك ولزميل يتابعك بعد 7 أيام.</p><div id="clrbox"></div>`;
+ const text=()=>{const g=k=>(mem.box[k]||'…');return `«خطتي» — مدير لأول مرة\nهبطّل: ${g('stop')}\nهبدأ: ${g('start')}\nهسلّم: ${g('hand')}\nهيساعدني: ${g('help')}\nلما ${g('when')}، هعمل ${g('do')}، من يوم ${g('from')}.\n\nمن التدريب:\n${mem.plan.map((p,i)=>`${i+1}. ${p.t}`).join('\n')}`};
+ const upd=()=>{$('#wa').href='https://wa.me/?text='+encodeURIComponent(text())};
+ document.querySelectorAll('[data-pb]').forEach(i=>i.addEventListener('input',()=>{mem.box=mem.box||{};mem.box[i.dataset.pb]=i.value;keep();upd()}));upd();
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());toast('اتنسخت ✓')}catch(e){toast('مقدرتش أنسخ — ابعتها على واتساب')}};
+ $('#clr').onclick=()=>{$('#clrbox').innerHTML=`<div class="box"><p>متأكد؟ كل اللي كتبته هيتمسح من الموبايل ده.</p><div class="row"><button class="btn3" id="yes">أيوه امسح</button><button class="btn2" id="no">لأ</button></div></div>`;$('#no').onclick=()=>$('#clrbox').innerHTML='';$('#yes').onclick=()=>{mem={plan:[],box:{},res:{}};keep();updBar();plan()}};
+}
+function route(){const h=(location.hash||'').slice(1);window.scrollTo(0,0);if(h==='plan')plan();else if(/^a\d+$/.test(h))act(+h.slice(1));else home()}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
