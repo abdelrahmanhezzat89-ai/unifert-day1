@@ -85,7 +85,7 @@ const SB='https://jyyrbpesdbvzrmijbgsu.supabase.co/rest/v1/answers',SBK='sb_publ
 let SES='dec3';try{SES=(new URLSearchParams(location.search).get('s')||'dec3').slice(0,40)}catch(e){}
 let DEV='';try{DEV=localStorage.getItem('unifert-dev')||''}catch(e){}
 if(!DEV){DEV='d'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('unifert-dev',DEV)}catch(e){}}
-const SHARE=new Set([1,4,5,7,8,12,13,14,15,20,22,25]);
+const SHARE=new Set([1,2,4,5,7,8,12,13,14,15,20,22,25]);
 async function send(act,payload,quiet){if(!SHARE.has(act))return;try{const r=await fetch(SB,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({session:SES,device:DEV,act,payload})});if(!r.ok)throw 0;if(!quiet)toast('اتبعتت للشاشة ✓ من غير اسمك')}catch(e){toast('مقدرتش أبعت — اتأكد من النت')}}
 mem.res=mem.res||{};
 const NOTE='ده انعكاس لإجاباتك النهاردة، مش اختبار شخصية ولا تقييم.';
@@ -100,9 +100,7 @@ const A={
 1:{t:'أحسن وأوحش مدير',s:'قوم، واتكلم مع زميلين: حاجتين كان بيعملهم أحسن مدير، وحاجتين أوحش مدير.',b:[
  {k:'steps',v:['قوم وافتكر أحسن وأوحش مدير اشتغلت معاهم — من غير أسماء.','روح لزميل من ترابيزة تانية: حاجتين كان بيعملهم أحسن مدير.','غيّر الزميل: حاجتين كان بيعملهم أوحش مدير.','ارجع مكانك وقول حاجة واحدة بصوت عالي.']},
  {k:'form',share:1,f:[['best','أحسن مدير كان بيعمل إيه؟','كان بيسمع قبل ما يرد…'],['worst','أوحش مدير كان بيعمل إيه؟','كان بياخد العميل الكبير لنفسه…']],tpl:'أحسن مدير كان بيعمل: {best} — وده اللي عايز فريقي يقوله عني.',btn:'ضيفها لـ«خطتي»'}]},
-2:{t:'تقريرك… لوحدك',s:'التقرير ليك إنت بس. اقرأه لوحدك، ومحدش هيشوف أرقامك.',b:[
- {k:'steps',v:['افتح تقريرك (اتبعتلك قبل التدريب).','بص في صفحة 5: أقوى حاجة وأضعف حاجة.','افتكر: الأرقام في كل جزء بتتقسم على 10 — الصفر معناه «اخترته أقل»، مش «مش عارف».','اكتب جملتك تحت. لو حابب، قولها لزميل — من غير أرقام.']},
- {k:'form',f:[['a','أنا بدير فريقي بـ…','التدقيق في التفاصيل'],['b','ده بيساعدهم في…','نصايح فنية صح للمزارع'],['c','بس بيكلّفهم…','يستنوا رأيي في كل خطوة']],tpl:'أنا بدير فريقي بـ{a}، ده بيساعدهم في {b}، بس بيكلّفهم {c}.',btn:'ضيف جملتي لـ«خطتي»'}]},
+2:{t:'صورتك في 5 دقايق',s:'12 سؤال سريع — لوحدك. جاوب على اللي بتعمله فعلًا الأسبوع اللي فات، مش اللي نفسك تعمله. محدش هيشوف إجاباتك.',b:[{k:'selfcheck'}]},
 3:{t:'المراية: 3 كلمات',s:'اختار 3 كلمات بتوصفك، وبعدين ادّي الموبايل لزميلك يختار 3 شايفها فيك.',b:[{k:'mirror'}]},
 4:{t:'تختار أنهي طريقة؟',s:'لكل موقف: اختار الطريقة، وبعدين شوف الإجابة.',b:[{k:'quiz',items:[
  ['مندوبين عايزين نفس المنطقة، والاتنين عندهم حق.',STYLES,0,'نتعاون — لازم الاتنين يقتنعوا. قول: «تعالوا نرسم الخريطة سوا.»'],
@@ -183,6 +181,15 @@ const A={
 };
 
 const TRAPS=[['السوبرمان','«أسرع لو عملتها بنفسي.»','اختار حاجة كنت هتعملها بنفسك، وسلّمها لحد مع المطلوب وميعاد متابعة.'],['الصاحب','«مش عايز أحرجه، هعدّيها المرة دي.»','كلّمه بصراحة خلال يومين من الموقف.'],['اللي ماسك كل حاجة','«لازم أراجع كل حاجة قبل ما تطلع.»','اتفقوا على ميعادين متابعة بس.'],['المدير اللي مش موجود','«مشغول، نتكلم الأسبوع الجاي.»','احجز نص ساعة ثابتة مع كل واحد — وماتلغيهاش.'],['الشديد زيادة','«أنا المسؤول ودي قراري.»','اسأل واحد من فريقك عن رأيه قبل قرارك الجاي.']];
+const SC=[['بيفكّر ويحلّل',['قبل أي قرار بجمع المعلومات وبفكر في البدائل.','بشوف المشكلة من أكتر من زاوية قبل ما أحكم.']],
+['بينجز',['بخلّص اللي وعدت بيه في ميعاده.','بخطط أسبوعي قبل ما يبدأ.']],
+['بيحكي عن نفسه',['بحكي لفريقي عن أهدافي وضغطي وطريقة تفكيري.','بقول لفريقي لما أكون غلطان.']],
+['بيسأل عن رأي غيره',['بسأل فريقي: «أنا بعمل إيه بيصعّب شغلكم؟»','لما حد يقولّي ملاحظة عليّا، بشكره وبسأله أكتر.']],
+['بيبني علاقات',['أعرف حاجة شخصية عن كل واحد في فريقي.','بقعد مع كل واحد لوحده مرة في الأسبوع على الأقل.']],
+['بيعلّم غيره',['بخصص وقت كل أسبوع أعلّم فيه حد من فريقي.','لما حد يجيلي بمشكلة، بسأله قبل ما أقول الحل.']]];
+const SCA=['التفكير والتحليل','الإنجاز والمتابعة','الوضوح عن نفسي','إني أسأل وأسمع','العلاقات القريبة','التعليم'];
+const SCB=['قرارات مدروسة','الشغل يخلص في ميعاده','يفهموا أنا بقرر كده ليه','يقولوا اللي شايفينه','يرتاحوا يحكولي','يتعلموا ويكبروا'];
+const SCC=['قرارات بتتعاد لأنها اتاخدت بسرعة','مواعيد بتتأخر','مش فاهمين أنا عايز إيه','حاجات مهمة مش بتوصلي','مشاكل بتوصلني متأخر','يستنوا الحل مني بدل ما يتعلموا'];
 const SK=['التخطيط','تسليم الشغل','التواصل','الملاحظة','التعليم','القرار'];
 const FL=['الثقة','النقاش الصريح','الالتزام','المحاسبة','نتيجة الفريق'];
 const FLACT={'الثقة':'اعترف بغلطة واحدة قدام الفريق.','النقاش الصريح':'قبل أي قرار اسأل: «مين شايف إن ده غلط؟» واستنى 10 ثواني.','الالتزام':'اقفل كل اجتماع بـ: مين هيعمل إيه وإمتى.','المحاسبة':'خلّي الكل شايف مين وعد بإيه.','نتيجة الفريق':'احتفل بنجاح الفريق قبل البطولة الفردية.'};
@@ -222,6 +229,12 @@ return `<ul class="steps">${L.map(x=>`<li>${x}</li>`).join('')}</ul><p class="mu
 function RES22(v){const s=v.reduce((a,b)=>a+b,0)||1;const m=Math.round((v[1]+v[2])/s*100),r=Math.round(v[3]/s*100);
 let t=`<p><b>${m}% من وقتك إدارة.</b> ${m<30?'وقتك أغلبه شغل بإيدك — لسه بتفكر كأشطر مندوب. طبيعي في الأول، بس فريقك محتاجك مدير.':m<50?'إنت في مرحلة الانتقال: قرّبت من النص.':'بتفكر كمدير: وقتك رايح للفريق والتخطيط.'}</p>`;
 if(r>=30)t+=`<p>الورق والتقارير واكلين ${r}% — سلّم جزء منهم بنموذج واضح.</p>`;return t}
+function RES2(v){const sc=SC.map((_,a)=>v[a*2]+v[a*2+1]);const mx=Math.max(...sc),mn=Math.min(...sc);const hi=sc.indexOf(mx),lo=sc.indexOf(mn);
+ let t=`<div class="card2">${SC.map(([n],a)=>`<div class="sl" style="grid-template-columns:minmax(0,1fr) 120px 44px"><span>${n}</span><div style="background:var(--line);border-radius:99px;height:10px"><div style="width:${sc[a]*10}%;height:10px;border-radius:99px;background:${a===lo?'var(--o)':'var(--g)'}"></div></div><output>${sc[a]}/10</output></div>`).join('')}</div>`;
+ if(mx===mn)t+='<p>كل الزوايا واخدة نفس الرقم. جرّب تاني بصراحة: إيه اللي بتعمله على طول فعلًا؟</p>';
+ else t+=`<p><b>أقوى زاوية:</b> ${SC[hi][0]}.</p><p><b>أضعف زاوية:</b> ${SC[lo][0]} — دي المساحة اللي ممكن تكسب منها أكتر.</p>`;
+ const g=sc[2]-sc[3];t+=`<p>${g>=2?'<b>بتحكي عن نفسك أكتر ما بتسأل عن أثرك</b> — فريقك عارفك، بس فيه حاجات شايفينها فيك وإنت لأ.':g<=-2?'<b>بتسأل أكتر ما بتحكي</b> — فريقك ممكن مايفهمش إنت بتقرر كده ليه. احكي أكتر.':'بتحكي وبتسأل بشكل متوازن — خلّي السؤال عادة أسبوعية.'}</p>`;
+ return {html:t,hi,lo}}
 let uid=0;
 const R={
 steps:b=>`<div class="box"><h3>تعمل إيه؟</h3><ol class="steps">${b.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`,
@@ -237,6 +250,7 @@ mirror:()=>`<div class="box"><h3>1 · إنت: اختار 3 كلمات بتوصف
 trap:()=>`<div class="box"><h3>غلطتي الأساسية</h3><div class="opts">${TRAPS.map((t,i)=>`<button class="opt" data-trap="${i}">${esc(t[0])}</button>`).join('')}</div><div id="tout"></div></div>`,
 skills:()=>`<div class="box">${SK.map(x=>`<div class="sl"><span>${esc(x)}</span><input type="range" min="1" max="5" value="3" data-sk><output>3</output></div>`).join('')}<p id="skout" class="mut"></p><label for="skpick">المهارة اللي هشتغل عليها 3 شهور</label><select id="skpick">${SK.map(x=>`<option>${esc(x)}</option>`).join('')}</select><div class="row"><button class="btn2" id="skgo">شوف نتيجتك</button><button class="btn" id="sksave">ضيفها لـ«خطتي»</button></div><p class="live">أرقامك بتروح للشاشة من غير اسم — بيظهر متوسط القاعة بس.</p><div id="skres"></div></div>`,
 team:()=>`<div class="box">${FL.map(x=>`<div class="sl"><span>${esc(x)}</span><input type="range" min="0" max="10" value="5" data-fl><output>5</output></div>`).join('')}<div id="flout" class="card2"></div><div class="row"><button class="btn2" id="flgo">شوف نتيجتك</button><button class="btn" id="flsave">ضيف الخطوة لـ«خطتي»</button></div><p class="live">أرقامك بتروح للشاشة من غير اسم — بيظهر متوسط القاعة بس.</p><div id="flres"></div></div>`,
+selfcheck:()=>`<div class="box"><p class="mut">1 = نادرًا · 3 = ساعات · 5 = على طول</p>${SC.map(([n,qs],a)=>qs.map((q,k)=>`<div class="q"><p>${esc(q)}</p><div class="sl" style="grid-template-columns:minmax(0,1fr) 34px"><input type="range" min="1" max="5" value="3" data-sc><output>3</output></div></div>`).join('')).join('')}<div class="row"><button class="btn" id="scgo">شوف صورتي</button></div><p class="live">أرقامك بتروح للشاشة من غير اسم — بيظهر متوسط القاعة بس.</p><div id="scres"></div><div id="scform" class="hid"><label for="sca">أنا بدير فريقي بـ…</label><input type="text" id="sca"><label for="scb">ده بيساعدهم في…</label><input type="text" id="scb"><label for="scc">بس بيكلّفهم…</label><input type="text" id="scc"><div class="row"><button class="btn" id="scsave">ضيف جملتي لـ«خطتي»</button></div></div></div>`,
 time:()=>`<div class="box">${['شغل بإيدي','توجيه وتعليم الفريق','تخطيط','تقارير وورق','حاجات تانية'].map((x,i)=>`<div class="sl"><span>${esc(x)}</span><input type="range" min="0" max="100" step="5" value="${[50,15,10,20,5][i]}" data-tm><output></output></div>`).join('')}<p>المجموع: <b id="tsum"></b>%</p><div class="card2"><div class="big" id="tmg"></div><div id="tgap"></div></div><label for="ts">حاجة هبطّلها</label><input type="text" id="ts"><label for="td">حاجة هسلّمها لحد</label><input type="text" id="td"><div class="row"><button class="btn2" id="tgo">شوف نتيجتك</button><button class="btn" id="tsave">ضيفها لـ«خطتي»</button></div><p class="live">التوزيع بيروح للشاشة من غير اسم — بيظهر متوسط القاعة بس.</p><div id="tres"></div><p class="mut">وبعدين افتح التقويم واحجز القعدات الفردية وساعة التخطيط للأسبوع الجاي.</p></div>`,
 };
 
@@ -260,6 +274,8 @@ function wire(n){
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const v=b.closest('div').parentElement.querySelector('b');v.textContent=Math.max(0,+v.textContent+ +b.dataset.c)});
  document.querySelectorAll('.sl input').forEach(r=>{const o=r.nextElementSibling;const f=()=>{o.textContent=r.value};r.addEventListener('input',f);f()});
  document.querySelectorAll('[data-mset] .chip').forEach(c=>c.onclick=()=>{const set=c.parentElement;if(!c.classList.contains('on')&&set.querySelectorAll('.on').length>=3)return toast('3 كلمات بس');c.classList.toggle('on')});
+ const scg=$('#scgo');if(scg)scg.onclick=()=>{const v=[...document.querySelectorAll('[data-sc]')].map(x=>+x.value);const r=RES2(v);showRes(2,$('#scres'),r.html);$('#sca').value=SCA[r.hi];$('#scb').value=SCB[r.hi];$('#scc').value=SCC[r.lo];$('#scform').classList.remove('hid');send(2,{v:SC.map((_,a)=>v[a*2]+v[a*2+1])})};
+ const scs=$('#scsave');if(scs)scs.onclick=()=>addPlan(2,`أنا بدير فريقي بـ${$('#sca').value.trim()}، ده بيساعدهم في ${$('#scb').value.trim()}، بس بيكلّفهم ${$('#scc').value.trim()}.`);
  const s5=$('#s5go');if(s5)s5.onclick=()=>{const v=[...document.querySelectorAll('[data-s5]')].map(x=>+x.value);showRes(5,$('#s5res'),RES5(v));send(5,{v})};
  const mres=$('#mres');if(mres)mres.onclick=()=>{const g=s=>[...document.querySelectorAll(`[data-mset="${s}"] .on`)].map(x=>x.textContent);const me=g('me'),pe=g('peer');const blind=pe.filter(w=>!me.includes(w)),both=pe.filter(w=>me.includes(w));
   $('#mout').innerHTML=`<div class="card2"><b>إحنا الاتنين قلناها:</b> ${esc(both.join('، ')||'—')}</div><div class="card2"><b>زميلك قالها وإنت لأ (مش شايفها في نفسك):</b> ${esc(blind.join('، ')||'—')}</div><p class="mut">قول بس: «شكرًا — هفكر فيها».</p><div class="row"><button class="btn" id="msave">ضيفها لـ«خطتي»</button></div>`;
